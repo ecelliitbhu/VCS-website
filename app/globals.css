@@ -435,6 +435,24 @@ a { transition: color 0.2s ease; }
 .lesson-material .lesson-list--depth-3 { margin-left: 3.75rem; }
 .lesson-material .lesson-list--depth-4 { margin-left: 5rem; }
 
+/* short label-like list items act as sub-headings inside the lesson body */
+.lesson-material li.lesson-list__subheading {
+    margin-top: 1.6rem;
+    margin-bottom: 0.55rem;
+    color: #F8FAFC;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+.lesson-material li.lesson-list__subheading::before {
+    top: 0.62em;
+}
+.lesson-material li.lesson-list__subheading + li {
+    margin-top: 0.55rem;
+}
+
 /* data tables inside lessons */
 .lesson-table-wrap {
     margin: 1.75rem 0 2rem;
