@@ -416,6 +416,63 @@ a { transition: color 0.2s ease; }
     background: var(--orange);
     transform: rotate(45deg);
 }
+.lesson-material ol {
+    margin: 0.5rem 0 1.4rem;
+    padding-left: 1.6rem;
+    list-style: decimal;
+}
+.lesson-material ol li {
+    padding-left: 0.35rem;
+}
+.lesson-material ol li::before { display: none; }
+.lesson-material ol li::marker {
+    color: var(--orange);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+}
+.lesson-material .lesson-list--depth-1 { margin-left: 1.25rem; }
+.lesson-material .lesson-list--depth-2 { margin-left: 2.5rem; }
+.lesson-material .lesson-list--depth-3 { margin-left: 3.75rem; }
+.lesson-material .lesson-list--depth-4 { margin-left: 5rem; }
+
+/* data tables inside lessons */
+.lesson-table-wrap {
+    margin: 1.75rem 0 2rem;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(9, 21, 34, 0.35);
+    -webkit-overflow-scrolling: touch;
+}
+.lesson-material table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+.lesson-material th {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    background: rgba(248, 101, 49, 0.12);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(248, 101, 49, 0.35);
+}
+.lesson-material td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-wrap: anywhere;
+}
+.lesson-material tbody tr:last-child td { border-bottom: 0; }
+.lesson-material tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+.lesson-material th a,
+.lesson-material td a { color: var(--orange); }
 
 /* assignment box inside a lesson */
 .lesson-assignment {
