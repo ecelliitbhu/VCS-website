@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -10,7 +11,10 @@ export default function NotFound() {
                 We scouted everywhere, but this page isn&apos;t on the map.
             </p>
             <Button asChild size="lg">
-                <Link href="/">Back to base</Link>
+                <Link href="/">
+                    <ArrowLeft aria-hidden="true" />
+                    Back to base
+                </Link>
             </Button>
         </div>
     );

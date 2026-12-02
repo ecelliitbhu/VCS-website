@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { supabase, vcsDb } from "@/lib/supabase";
 import { getActiveCohort, getEnrollment, getAssessments } from "@/lib/cohort";
+import BackButton from "@/components/back-button";
 
 const scoreColor = (score: number, max: number) => {
   const pct = (score / max) * 100;
@@ -42,6 +43,10 @@ export default async function Page() {
   return (
     <div className="min-h-screen px-4 pb-14 pt-8 md:px-6 md:pb-20 md:pt-10">
       <div className="max-w-5xl mx-auto">
+        <div className="mb-8">
+          <BackButton href="/course" />
+        </div>
+
         <div className="mb-12 space-y-4">
           <p className="scout-eyebrow">Your progress</p>
           <h1 className="scout-heading text-4xl md:text-6xl">

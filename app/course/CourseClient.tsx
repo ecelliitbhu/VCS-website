@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import RegisterButton from "./components/register-button";
+import BackButton from "@/components/back-button";
 // 💡 Import metadata and types
 import { modules, courseModules, ModuleDetail } from "@/data/course-data";
 
@@ -514,8 +515,12 @@ const CourseClient: React.FC<CourseClientProps> = ({ status, isAdmin = false }) 
   // 2. Main Course Structure View
   return (
     <div className="min-h-screen">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-5 md:px-6 md:pt-6">
+        <BackButton href="/" />
+      </div>
+
       {/* Hero Section */}
-      <section className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-12 pt-8 md:px-6 md:pt-12 lg:grid-cols-[1.1fr_1fr]">
+      <section className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-12 pt-5 md:px-6 md:pt-7 lg:grid-cols-[1.1fr_1fr]">
         {/* Left: Hero Text */}
         <div className="relative z-10 space-y-7">
           <p className="scout-pill scout-rise scout-rise-1">

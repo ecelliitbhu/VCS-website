@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import BackButton from "@/components/back-button";
 import { FaWhatsapp } from "react-icons/fa";
 
 interface ExistingData {
@@ -133,9 +134,12 @@ export default function RegisterFormPage({ existingData }: RegisterFormPageProps
   };
 
   return (
-    <div className="min-h-screen flex items-start justify-center px-4 pb-14 pt-8 md:pt-10">
+    <div className="min-h-screen px-4 pb-14 pt-8 md:pt-10">
+      <div className={`mx-auto mb-5 ${isSuccess ? "max-w-md" : "max-w-4xl"}`}>
+        <BackButton href="/course" />
+      </div>
       <div
-        className={`scout-panel scout-panel--static w-full p-6 text-[#F8FAFC] sm:p-10 ${
+        className={`scout-panel scout-panel--static mx-auto w-full p-6 text-[#F8FAFC] sm:p-10 ${
           isSuccess ? "max-w-md" : "max-w-4xl"
         }`}
       >
