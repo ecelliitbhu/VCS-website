@@ -11,13 +11,13 @@
  * While this is null, every module/lesson shows "Schedule to be announced".
  * Admins always see everything unlocked.
  */
-export const COURSE_DAY_ONE: string | null = null; // e.g. "2026-12-01"
+export const COURSE_DAY_ONE: string | null = "2026-12-05"; // Day 1: 5 Dec 2026 (IST)
 
 /**
  * TEMPORARY PREVIEW SWITCH: while true, every module and lesson is open for
  * everyone regardless of dates. Set to false to go back to day-wise unlocking.
  */
-export const UNLOCK_ALL = true;
+export const UNLOCK_ALL = false;
 
 const IST_OFFSET = "+05:30";
 const DAY_MS = 24 * 60 * 60 * 1000;
