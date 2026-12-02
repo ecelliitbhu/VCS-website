@@ -25,8 +25,8 @@ export const supabase = createClient(
   { auth: { persistSession: false } }
 );
 
-/** Postgres schema holding this year's tables (cohorts, enrollments, assessments, assessment_scores). */
+/** Postgres schema holding this year's tables (users, cohorts, enrollments, assessments, assessment_scores). */
 export const VCS_SCHEMA = "vcs_2026_schema";
 
-/** Same client, scoped to the VCS schema. `users` stays in `public` (use `supabase`). */
+/** Same client, scoped to the VCS schema. */
 export const vcsDb = supabase.schema(VCS_SCHEMA);

@@ -1,6 +1,6 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
-import { supabase } from "@/lib/supabase";
+import { supabase, vcsDb } from "@/lib/supabase";
 import { getActiveCohort } from "@/lib/cohort";
 
 // Re-exported so existing `import { supabase } from "@/auth"` keeps working.
@@ -25,7 +25,7 @@ export const { signIn, signOut, auth, handlers } = NextAuth({
       const REGISTRATION_OPEN = !!cohort?.registration_open;
 
       // Check if user already exists
-      const { data: existingUser, error } = await supabase
+      const { data: existingUser, error } = await vcsDb
         .from("users")
         .select("email")
         .eq("email", user.email)
@@ -50,7 +50,7 @@ export const { signIn, signOut, auth, handlers } = NextAuth({
       // ✅ Registration open → create new user
       const provider_id = account?.providerAccountId;
 
-      const { error: insertError } = await supabase.from("users").insert([
+      const { error: insertError } = await vcsDb.from("users").insert([
         {
           uuid: provider_id,
           name: user.name,
@@ -71,7 +71,7 @@ export const { signIn, signOut, auth, handlers } = NextAuth({
     async session({ session }) {
       try {
         if (session?.user?.email) {
-          const { data } = await supabase
+          const { data } = await vcsDb
             .from("users")
             .select("role")
             .eq("email", session.user.email)

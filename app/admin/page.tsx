@@ -1,4 +1,4 @@
-import { auth, supabase } from "@/auth";
+import { auth } from "@/auth";
 import { vcsDb } from "@/lib/supabase";
 import { getActiveCohort, getAssessments } from "@/lib/cohort";
 import ScoreEditor from "./ScoreEditor";
@@ -11,7 +11,7 @@ export default async function Page() {
   if (!session || !session.user) return <div className="p-8">Unauthorized</div>;
 
   // fetch role directly to be certain
-  const { data: profile } = await supabase
+  const { data: profile } = await vcsDb
     .from("users")
     .select("role")
     .eq("email", session.user.email)
@@ -24,7 +24,7 @@ export default async function Page() {
 
   const [{ data: usersData }, { data: enrollData }, assessments] =
     await Promise.all([
-      supabase.from("users").select("email, name, image, role"),
+      vcsDb.from("users").select("email, name, image, role"),
       vcsDb.from("enrollments").select("*").eq("cohort_id", cohort.id),
       getAssessments(cohort.id),
     ]);

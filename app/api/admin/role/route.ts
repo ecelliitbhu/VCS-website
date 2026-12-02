@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { supabase } from "@/lib/supabase";
+import { vcsDb } from "@/lib/supabase";
 import { NextRequest, NextResponse } from "next/server";
 
 
@@ -8,14 +8,14 @@ export async function POST(req: NextRequest) {
     if (!session || !session.user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     // verify caller is admin
-    const { data: caller } = await supabase.from("users").select("role").eq("email", session.user.email).maybeSingle();
+    const { data: caller } = await vcsDb.from("users").select("role").eq("email", session.user.email).maybeSingle();
     if (!caller || caller.role !== "admin") return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
     const body = await req.json();
     const { user_email, role } = body;
     if (!user_email || !role) return NextResponse.json({ error: "user_email and role required" }, { status: 400 });
 
-    const { error } = await supabase.from("users").update({ role }).eq("email", user_email);
+    const { error } = await vcsDb.from("users").update({ role }).eq("email", user_email);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
     return NextResponse.json({ ok: true });

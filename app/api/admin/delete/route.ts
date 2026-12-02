@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { supabase, vcsDb } from "@/lib/supabase";
+import { vcsDb } from "@/lib/supabase";
 import { NextRequest, NextResponse } from "next/server";
 
 
@@ -8,7 +8,7 @@ export async function DELETE(req: NextRequest) {
     if (!session || !session.user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     // verify caller is admin
-    const { data: caller } = await supabase.from("users").select("role").eq("email", session.user.email).maybeSingle();
+    const { data: caller } = await vcsDb.from("users").select("role").eq("email", session.user.email).maybeSingle();
     if (!caller || caller.role !== "admin") return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
     const body = await req.json();
@@ -21,12 +21,8 @@ export async function DELETE(req: NextRequest) {
     // delete user's enrollments (assessment_scores cascade) across all cohorts
     await vcsDb.from("enrollments").delete().eq("user_email", user_email);
 
-    // legacy 2025 tables
-    await supabase.from("registrations").delete().eq("user_email", user_email);
-    await supabase.from("scores").delete().eq("user_email", user_email);
-
     // delete user
-    const { error } = await supabase.from("users").delete().eq("email", user_email);
+    const { error } = await vcsDb.from("users").delete().eq("email", user_email);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
     return NextResponse.json({ ok: true });

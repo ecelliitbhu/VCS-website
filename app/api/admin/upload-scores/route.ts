@@ -1,6 +1,6 @@
 // app/api/admin/upload-scores/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { auth, supabase } from "@/auth";
+import { auth } from "@/auth";
 import { vcsDb } from "@/lib/supabase";
 import { getActiveCohort, getAssessments } from "@/lib/cohort";
 
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Check admin role
-  const { data: profile, error: profileError } = await supabase
+  const { data: profile, error: profileError } = await vcsDb
     .from("users")
     .select("role")
     .eq("email", session.user.email)
