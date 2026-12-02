@@ -5,15 +5,17 @@
  * disabled "Submission link coming soon" button.
  *
  * Keys are `m<module>-<which>`:
- *   m1-day-1   Module 1, "Day 1 Assignment"
- *   m1-module  Module 1, the module assignment
- *   m2-module  Module 2 assignment            (Day 5)
- *   m3-module  Module 3 assignment briefing   (Day 9)
- *   m4-module  Module 4 Demo Day Analyst Pack (Day 14)
+ *   m1-day-1          Module 1, "Day 1 Assignment"
+ *   m1-module         Module 1, the module assignment
+ *   m1-module-advanced Module 1 advanced module assignment
+ *   m2-module         Module 2 assignment            (Day 5)
+ *   m3-module         Module 3 assignment briefing   (Day 9)
+ *   m4-module         Module 4 Demo Day Analyst Pack (Day 12)
  */
 export const ASSIGNMENT_LINKS: Record<string, string> = {
   // "m1-day-1": "https://forms.gle/...",
   // "m1-module": "https://forms.gle/...",
+  // "m1-module-advanced": "https://forms.gle/...",
   // "m2-module": "https://forms.gle/...",
   // "m3-module": "https://forms.gle/...",
   // "m4-module": "https://forms.gle/...",

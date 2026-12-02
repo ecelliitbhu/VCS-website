@@ -6,7 +6,7 @@ export const module3Content: ModuleDetail[] = [
   {
     day: "Day 7",
     content: "Deal Types and Valuation",
-    detail: renderFullLesson("Day 7", module3Source.day7),
+    detail: renderFullLesson("Day 7", [...module3Source.intro, ...module3Source.day7]),
   },
   {
     day: "Day 8",
