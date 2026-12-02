@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { getActiveCohort, getEnrollment } from "@/lib/cohort";
 import RegisterFormPage from "./RegisterFormPage";
+import BackButton from "@/components/back-button";
 
 export default async function Page() {
   const session = await auth();
@@ -18,7 +19,10 @@ export default async function Page() {
   // Closed and not enrolled: nothing to fill in.
   if (!enrollment && !cohort?.registration_open) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center p-4">
+      <div className="relative min-h-[70vh] flex items-center justify-center p-4">
+        <div className="absolute left-4 top-4">
+          <BackButton href="/course" />
+        </div>
         <div className="scout-panel scout-panel--static max-w-md w-full text-center p-8">
           <h1 className="font-display text-2xl font-bold tracking-tight mb-3">Registrations are closed</h1>
           <p className="text-[#94A3B8]">Registrations for this edition are not open right now.</p>

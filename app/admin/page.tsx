@@ -5,6 +5,7 @@ import ScoreEditor from "./ScoreEditor";
 import RoleToggle from "./RoleToggle";
 import DeleteUser from "./DeleteUser";
 import UploadScores from "./UploadScores";
+import BackButton from "@/components/back-button";
 
 export default async function Page() {
   const session = await auth();
@@ -72,6 +73,9 @@ export default async function Page() {
 
   return (
     <div className="mx-auto max-w-[96rem] px-4 pb-12 pt-8 md:px-8">
+      <div className="mb-6">
+        <BackButton href="/course" />
+      </div>
       <p className="scout-eyebrow mb-3">Admin</p>
       <h1 className="scout-heading text-3xl md:text-4xl mb-8">Users &amp; scores <span className="font-mono text-sm font-medium tracking-normal text-[#94A3B8]">/ {cohort.name}</span></h1>
       <span>
