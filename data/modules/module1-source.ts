@@ -186,43 +186,6 @@ export const module1Source: {
         }
       ],
       "depth": 0
-    },
-    {
-      "type": "heading",
-      "text": "📝 Day 1 Assignment: Mapping the VC Landscape"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "depth": 0,
-      "items": [
-        {
-          "text": "Objective: Learners simulate real-world analyst responsibilities by matching startups to funding sources, tracking ownership across funding rounds, and testing the power-law idea on a sample VC portfolio."
-        },
-        {
-          "text": "Deliverables:"
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "depth": 0,
-      "start": 1,
-      "items": [
-        {
-          "text": "Match four startup scenarios to the right funding source (angel, VC, PE, or venture debt) and funding stage, with a short justification for each."
-        },
-        {
-          "text": "Build an ownership and dilution table across Seed, Series A, and Series B, and compare the seed fund’s returns with and without a follow-on (second check) at Series A."
-        },
-        {
-          "text": "Compute the gross multiple of a 20-company sample portfolio, show how much of the return comes from the single outlier, and calculate GP carry and LP proceeds on a $100M fund."
-        },
-        {
-          "text": "Write a short note (about 300 words) explaining how GP sponsorship works for a first-time fund manager, and how VC moved from informal family money to an institutional asset class (ARDC, 1946)."
-        }
-      ]
     }
   ],
   "day2": [

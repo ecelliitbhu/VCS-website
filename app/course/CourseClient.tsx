@@ -396,7 +396,7 @@ const ModuleDetailPage: React.FC<ModuleDetailPageProps> = ({
                     </h2>
 
                     {unlocked ? (
-                      <div dangerouslySetInnerHTML={{ __html: withSubmitButtons(day.detail, moduleNumber) }} />
+                      <div dangerouslySetInnerHTML={{ __html: withSubmitButtons(day.detail, moduleNumber, now, isAdmin) }} />
                     ) : (
                       <div className="flex items-center gap-4 border border-white/[0.08] p-6">
                         <Lock className="h-5 w-5 text-[#94A3B8]" />
