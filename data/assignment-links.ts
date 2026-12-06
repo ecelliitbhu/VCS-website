@@ -10,7 +10,7 @@
  *   m1-module-advanced Module 1 advanced module assignment
  *   m2-module         Module 2 assignment            (Day 5)
  *   m3-module         Module 3 assignment briefing   (Day 9)
- *   m4-module         Module 4 Demo Day Analyst Pack (Day 12)
+ *   m4-module         Module 4 Demo Day Analyst Pack (Day 11)
  */
 export const ASSIGNMENT_LINKS: Record<string, string> = {
   // "m1-day-1": "https://forms.gle/...",
