@@ -180,19 +180,29 @@ const ModuleDetailPage: React.FC<ModuleDetailPageProps> = ({
   const currentLesson =
     lessons.find((d) => parseDayNumber(d.day) === activeDay) ?? lessons[0] ?? null;
 
-  // The module-level assignment box (not the per-day ones) inside the lessons
-  const assignmentLesson = lessons.find((d) => d.detail.includes("data-module-assignment"));
-  const assignmentUnlocked = assignmentLesson
-    ? isDayUnlocked(parseDayNumber(assignmentLesson.day), now, isAdmin)
-    : false;
-  const goToAssignment = () => {
-    document.querySelector("[data-module-assignment]")?.scrollIntoView({
+  // The module-level assignment boxes (not the per-day ones) inside the lessons
+  const assignmentLesson = lessons.find((d) =>
+    d.detail.includes('data-module-assignment="module"')
+  );
+  const advancedAssignmentLesson = lessons.find((d) =>
+    d.detail.includes('data-module-assignment="advanced"')
+  );
+  const isLessonUnlocked = (lesson: ModuleDetail | undefined) =>
+    lesson ? isDayUnlocked(parseDayNumber(lesson.day), now, isAdmin) : false;
+  const assignmentUnlocked = isLessonUnlocked(assignmentLesson);
+  const advancedAssignmentUnlocked = isLessonUnlocked(advancedAssignmentLesson);
+  const scrollToAssignment = (selector: string) => {
+    document.querySelector(selector)?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
       block: "start",
     });
   };
+  const goToAssignment = () =>
+    scrollToAssignment('[data-module-assignment="module"]');
+  const goToAdvancedAssignment = () =>
+    scrollToAssignment('[data-module-assignment="advanced"]');
 
   return (
     <div className="min-h-screen">
@@ -273,27 +283,53 @@ const ModuleDetailPage: React.FC<ModuleDetailPageProps> = ({
                 })}
               </ol>
 
-              {assignmentLesson && (
-                <button
-                  type="button"
-                  disabled={!assignmentUnlocked}
-                  onClick={goToAssignment}
-                  className="mt-5 flex w-full items-center gap-3 border border-[#F86531]/50 bg-[#F86531]/10 px-4 py-3 text-left transition-colors hover:bg-[#F86531]/20 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ff8a5c]">
-                      Module {String(moduleInfo.module).padStart(2, "0")}
-                    </span>
-                    <span className="mt-0.5 block font-display text-sm font-bold text-[#F8FAFC]">
-                      Module assignment
-                    </span>
-                  </span>
-                  {assignmentUnlocked ? (
-                    <ArrowDown className="h-4 w-4 shrink-0 text-[#F86531]" />
-                  ) : (
-                    <Lock className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+              {(assignmentLesson || advancedAssignmentLesson) && (
+                <div className="mt-5 space-y-2">
+                  {assignmentLesson && (
+                    <button
+                      type="button"
+                      disabled={!assignmentUnlocked}
+                      onClick={goToAssignment}
+                      className="flex w-full items-center gap-3 border border-[#F86531]/50 bg-[#F86531]/10 px-4 py-3 text-left transition-colors hover:bg-[#F86531]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ff8a5c]">
+                          Module {String(moduleInfo.module).padStart(2, "0")}
+                        </span>
+                        <span className="mt-0.5 block font-display text-sm font-bold text-[#F8FAFC]">
+                          Module assignment
+                        </span>
+                      </span>
+                      {assignmentUnlocked ? (
+                        <ArrowDown className="h-4 w-4 shrink-0 text-[#F86531]" />
+                      ) : (
+                        <Lock className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+                      )}
+                    </button>
                   )}
-                </button>
+                  {advancedAssignmentLesson && (
+                    <button
+                      type="button"
+                      disabled={!advancedAssignmentUnlocked}
+                      onClick={goToAdvancedAssignment}
+                      className="flex w-full items-center gap-3 border border-[#F86531]/50 bg-[#F86531]/10 px-4 py-3 text-left transition-colors hover:bg-[#F86531]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ff8a5c]">
+                          Module {String(moduleInfo.module).padStart(2, "0")}
+                        </span>
+                        <span className="mt-0.5 block font-display text-sm font-bold text-[#F8FAFC]">
+                          Advanced assignment
+                        </span>
+                      </span>
+                      {advancedAssignmentUnlocked ? (
+                        <ArrowDown className="h-4 w-4 shrink-0 text-[#F86531]" />
+                      ) : (
+                        <Lock className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+                      )}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -334,6 +370,16 @@ const ModuleDetailPage: React.FC<ModuleDetailPageProps> = ({
                     className="shrink-0 rounded-[2px] border border-[#F86531] bg-[#F86531]/10 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#ff8a5c] disabled:opacity-50"
                   >
                     Assignment
+                  </button>
+                )}
+                {advancedAssignmentLesson && (
+                  <button
+                    type="button"
+                    disabled={!advancedAssignmentUnlocked}
+                    onClick={goToAdvancedAssignment}
+                    className="shrink-0 rounded-[2px] border border-[#F86531] bg-[#F86531]/10 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#ff8a5c] disabled:opacity-50"
+                  >
+                    Advanced
                   </button>
                 )}
               </div>

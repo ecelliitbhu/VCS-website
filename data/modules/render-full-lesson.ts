@@ -104,8 +104,11 @@ export const renderFullLesson = (_day: string, blocks: LessonBlock[]) => {
   ) => {
     closeAssignment();
     const displayLabel = advanced ? `${label} — Advanced` : label;
+    const assignmentAttr = /^Day\s+\d+/i.test(label)
+      ? ""
+      : ` data-module-assignment="${advanced ? "advanced" : "module"}"`;
     content.push(
-      `<section class="lesson-assignment"${/^Day\s+\d+/i.test(label) ? "" : " data-module-assignment"}><p class="lesson-assignment__label">${escapeHtml(displayLabel)}</p>` +
+      `<section class="lesson-assignment"${assignmentAttr}><p class="lesson-assignment__label">${escapeHtml(displayLabel)}</p>` +
         (title ? `<h4>${escapeHtml(title)}</h4>` : "")
     );
     inAssignment = true;
@@ -124,7 +127,7 @@ export const renderFullLesson = (_day: string, blocks: LessonBlock[]) => {
       if (finalDeliverable) {
         closeAssignment();
         content.push(
-          `<section class="lesson-assignment lesson-assignment--summary" data-module-assignment><p class="lesson-assignment__label">Module Assignment</p><h4>${escapeHtml(finalDeliverable[1])}</h4>` +
+          `<section class="lesson-assignment lesson-assignment--summary" data-module-assignment="module"><p class="lesson-assignment__label">Module Assignment</p><h4>${escapeHtml(finalDeliverable[1])}</h4>` +
             (finalDeliverable[2]
               ? `<p>${renderTextWithLinks(finalDeliverable[2])}</p>`
               : "") +
