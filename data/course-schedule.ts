@@ -5,7 +5,7 @@
  * Every other day unlocks automatically at 00:00 IST on (Day 1 + N - 1):
  *   Day 1 = COURSE_DAY_ONE, Day 2 = next day, ... Day 7 = six days after, etc.
  * A module unlocks when its first lesson day arrives (Module 1 -> Day 1,
- * Module 2 -> Day 4, Module 3 -> Day 7, Module 4 -> Day 12). Lessons inside a
+ * Module 2 -> Day 4, Module 3 -> Day 7, Module 4 -> Day 11). Lessons inside a
  * module unlock one by one on their own day.
  *
  * While this is null, every module/lesson shows "Schedule to be announced".
@@ -36,7 +36,7 @@ export function isDayUnlocked(n: number, now: number, isAdmin = false): boolean 
   return t !== null && now >= t;
 }
 
-/** "Day 12" -> 12 */
+/** "Day 11" -> 11 */
 export function parseDayNumber(label: string): number {
   const m = label.match(/\d+/);
   return m ? Number(m[0]) : 1;

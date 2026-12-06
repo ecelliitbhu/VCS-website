@@ -64,8 +64,8 @@ export const courseModules: CourseModuleInfo[] = [
         module: 4,
         title: "Advanced Tools, Pitches, Portfolio, Careers and Emerging Trends",
         description:
-            "Across Days 12–14, evaluate pitches and portfolio risk, compare Indian and global VC, and explore emerging trends, fund structures and VC careers.",
-        dayRange: "Days 12–14",
+            "Across Days 11–13, evaluate pitches and portfolio risk, compare Indian and global VC, and explore emerging trends, fund structures and VC careers.",
+        dayRange: "Days 11–13",
         lessonCount: 3,
         topics: ["Pitch Evaluation", "Portfolio Strategy", "India & Global VC", "AI & Climate Tech", "Fund Structures", "VC Career Pathways"],
     },
