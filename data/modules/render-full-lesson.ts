@@ -56,6 +56,16 @@ const renderTable = (block: Extract<LessonBlock, { type: "table" }>) => {
   return `<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
 };
 
+const isListSubheading = (text: string, ordered: boolean) => {
+  const value = text.trim();
+  return (
+    !ordered &&
+    value.endsWith(":") &&
+    value.length <= 80 &&
+    !/[.!?]/.test(value.slice(0, -1))
+  );
+};
+
 const renderList = (block: Extract<LessonBlock, { type: "list" }>) => {
   const tag = block.ordered ? "ol" : "ul";
   const depth = Math.min(block.depth ?? 0, 4);
@@ -65,7 +75,10 @@ const renderList = (block: Extract<LessonBlock, { type: "list" }>) => {
       : "";
 
   return `<${tag} class="lesson-list lesson-list--depth-${depth}"${start}>${block.items
-    .map((item) => `<li>${renderTextWithLinks(item.text)}</li>`)
+    .map((item) => {
+      const subheading = isListSubheading(item.text, Boolean(block.ordered));
+      return `<li${subheading ? ' class="lesson-list__subheading"' : ""}>${renderTextWithLinks(item.text)}</li>`;
+    })
     .join("")}</${tag}>`;
 };
 
