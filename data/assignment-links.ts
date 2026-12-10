@@ -24,6 +24,8 @@ export interface AssignmentLink {
 }
 
 const MODULE1_FORM_URL = "https://forms.gle/EqDTKFmgumZ3kEPZA";
+const MODULE2_FORM_URL =
+  "https://docs.google.com/forms/d/1_f2gn9dxe-ZvOFhO4r8RMiyncrNpC35FIzBmhODzifQ/edit";
 
 export const ASSIGNMENT_LINKS: Record<string, AssignmentLink> = {
   "m1-module": {
@@ -35,6 +37,9 @@ export const ASSIGNMENT_LINKS: Record<string, AssignmentLink> = {
     url: MODULE1_FORM_URL,
     openAt: "2026-12-07T14:00:00+05:30",
     closeAt: "2026-12-08T18:00:00+05:30",
+  },
+  "m2-module": {
+    url: MODULE2_FORM_URL,
   },
 };
 
